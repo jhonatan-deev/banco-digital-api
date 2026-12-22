@@ -1,8 +1,8 @@
 package br.com.jhonatan.banco_digital.controller;
 
-import br.com.jhonatan.banco_digital.dto.ClienteRequestDTO;
-import br.com.jhonatan.banco_digital.dto.ClienteResponseDTO;
-import br.com.jhonatan.banco_digital.dto.ClienteUpdateDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteRequestDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteResponseDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteUpdateDTO;
 import br.com.jhonatan.banco_digital.service.ClienteService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

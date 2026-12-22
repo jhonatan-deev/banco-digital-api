@@ -1,8 +1,8 @@
 package br.com.jhonatan.banco_digital.mapper;
 
-import br.com.jhonatan.banco_digital.dto.ClienteRequestDTO;
-import br.com.jhonatan.banco_digital.dto.ClienteResponseDTO;
-import br.com.jhonatan.banco_digital.dto.ClienteUpdateDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteRequestDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteResponseDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ClienteUpdateDTO;
 import br.com.jhonatan.banco_digital.entity.Cliente;
 import org.springframework.stereotype.Component;
 

@@ -1,4 +1,4 @@
-package br.com.jhonatan.banco_digital.dto;
+package br.com.jhonatan.banco_digital.dto.clienteDTO;
 
 import java.time.LocalDateTime;
 

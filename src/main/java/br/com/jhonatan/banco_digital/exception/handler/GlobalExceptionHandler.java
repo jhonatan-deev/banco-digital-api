@@ -1,6 +1,6 @@
 package br.com.jhonatan.banco_digital.exception.handler;
 
-import br.com.jhonatan.banco_digital.dto.ErrorResponseDTO;
+import br.com.jhonatan.banco_digital.dto.clienteDTO.ErrorResponseDTO;
 import br.com.jhonatan.banco_digital.exception.ClienteNotFoundException;
 import br.com.jhonatan.banco_digital.exception.CpfAlreadyExistsException;
 import br.com.jhonatan.banco_digital.exception.EmailAlreadyExistsException;
