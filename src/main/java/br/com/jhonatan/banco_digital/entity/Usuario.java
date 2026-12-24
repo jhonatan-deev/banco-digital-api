@@ -1,11 +1,15 @@
 package br.com.jhonatan.banco_digital.entity;
 
+import br.com.jhonatan.banco_digital.enums.TipoPerfil;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "usuarios")
@@ -36,6 +40,14 @@ public class Usuario {
     @JoinColumn(name = "cliente_id", nullable = false, unique = true, updatable = false)
     private Cliente cliente;
 
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "usuarios_perfis",
+            joinColumns = @JoinColumn(name = "usuario_id"),
+            inverseJoinColumns = @JoinColumn(name = "perfil_id")
+    )
+    private Set<Perfil> perfis = new HashSet<>();
+
     @Column(name = "criado_em", nullable = false, updatable = false)
     private LocalDateTime criadoEm;
 
@@ -50,6 +62,31 @@ public class Usuario {
         this.tentativasFalhasLogin = 0;
         this.bloqueadoAte = null;
         this.criadoEm = LocalDateTime.now();
+    }
+
+    public Set<Perfil> getPerfis() {
+        return Collections.unmodifiableSet(perfis);
+    }
+
+    public void adicionarPerfil(Perfil perfil) {
+        if (perfil == null) {
+            throw new IllegalArgumentException("Perfil não pode ser nulo.");
+        }
+        if (!possuiPerfil(perfil.getNome())) {
+            this.perfis.add(perfil);
+        }
+    }
+
+    public void removerPerfil(Perfil perfil) {
+        if (perfil == null) {
+            throw new IllegalArgumentException("Perfil não pode ser nulo.");
+        }
+        this.perfis.removeIf(p -> p.getNome() == perfil.getNome());
+    }
+
+    public boolean possuiPerfil(TipoPerfil tipoPerfil) {
+        return perfis.stream()
+                .anyMatch(perfil -> perfil.getNome() == tipoPerfil);
     }
 
     public void ativar() {
