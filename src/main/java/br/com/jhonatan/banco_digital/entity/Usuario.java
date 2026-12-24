@@ -85,6 +85,9 @@ public class Usuario {
     }
 
     public boolean possuiPerfil(TipoPerfil tipoPerfil) {
+        if (tipoPerfil == null) {
+            throw new IllegalArgumentException("Tipo de perfil não pode ser nulo.");
+        }
         return perfis.stream()
                 .anyMatch(perfil -> perfil.getNome() == tipoPerfil);
     }
