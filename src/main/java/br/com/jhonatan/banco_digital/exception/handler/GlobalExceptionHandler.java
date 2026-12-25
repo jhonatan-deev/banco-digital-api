@@ -4,6 +4,7 @@ import br.com.jhonatan.banco_digital.dto.clienteDTO.ErrorResponseDTO;
 import br.com.jhonatan.banco_digital.exception.ClienteNotFoundException;
 import br.com.jhonatan.banco_digital.exception.CpfAlreadyExistsException;
 import br.com.jhonatan.banco_digital.exception.EmailAlreadyExistsException;
+import br.com.jhonatan.banco_digital.exception.UsuarioAlreadyExistsException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +32,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({
             CpfAlreadyExistsException.class,
-            EmailAlreadyExistsException.class
+            EmailAlreadyExistsException.class,
+            UsuarioAlreadyExistsException.class
     })
     public ResponseEntity<ErrorResponseDTO> handleAlreadyExistsException(RuntimeException ex) {
         ErrorResponseDTO error = new ErrorResponseDTO(
